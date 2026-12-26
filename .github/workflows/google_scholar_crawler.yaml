@@ -46,6 +46,7 @@ jobs:
         working-directory: ./google_scholar_crawler
         env:
           GOOGLE_SCHOLAR_ID: ${{ secrets.GOOGLE_SCHOLAR_ID || 'Yz673_UAAAAJ' }}
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: python main.py
 
       - name: Publish to google-scholar-stats branch
