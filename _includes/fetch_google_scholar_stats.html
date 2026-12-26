@@ -1,19 +1,172 @@
 <script>
-    $(document).ready(function () {
-        {% if site.google_scholar_stats_use_cdn %}
-        var gsDataBaseUrl = 'https://cdn.jsdelivr.net/gh/{{ site.repository }}@'
-        {% else %}
-        var gsDataBaseUrl = 'https://raw.githubusercontent.com/{{ site.repository }}/'
-        {% endif %}
-        $.getJSON(gsDataBaseUrl + "google-scholar-stats/gs_data.json", function (data) {
-            var totalCitation = data['citedby']
-            document.getElementById('total_cit').innerHTML = totalCitation;
-            var citationEles = document.getElementsByClassName('show_paper_citations')
-            Array.prototype.forEach.call(citationEles, element => {
-                var paperId = element.getAttribute('data')
-                var numCitations = data['publications'][paperId]['num_citations']
-                element.innerHTML = '| Citations: ' + numCitations;
-            });
+(function () {
+  // Open external links in a new tab without breaking in-page anchor navigation.
+  function configureExternalLinks() {
+    var links = document.querySelectorAll('a[href]');
+    links.forEach(function (link) {
+      var href = link.getAttribute('href');
+      if (!href || href.startsWith('#') || href.startsWith('/#') || href.startsWith('mailto:')) {
+        return;
+      }
+      try {
+        var url = new URL(href, window.location.origin);
+        if (url.origin !== window.location.origin) {
+          link.setAttribute('target', '_blank');
+          link.setAttribute('rel', 'noopener noreferrer');
+        }
+      } catch (e) {
+        // Ignore malformed URLs
+      }
+    });
+  }
+
+  function normalizeTitle(str) {
+    return (str || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+  }
+
+  function tokenize(str) {
+    return (str || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]+/g, ' ')
+      .split(/\s+/)
+      .filter(function (w) { return w.length > 2; });
+  }
+
+  function findPublication(data, paperId, rawTitle) {
+    var pubs = data.publications || {};
+    if (paperId && pubs[paperId]) {
+      return pubs[paperId];
+    }
+
+    var byTitle = data.publications_by_title || {};
+    var normTarget = normalizeTitle(rawTitle);
+    if (!normTarget) return null;
+    if (byTitle[normTarget]) return byTitle[normTarget];
+
+    // Build fallback list from publications_by_title or publications values.
+    var entries = Object.keys(byTitle).length
+      ? Object.values(byTitle)
+      : Object.values(pubs);
+
+    // 1) Exact match on acronym/short name before colon (e.g. "QPlacer:", "Focus:").
+    var targetColonIdx = (rawTitle || '').indexOf(':');
+    var targetPrefix = targetColonIdx > 1
+      ? normalizeTitle(rawTitle.slice(0, targetColonIdx))
+      : '';
+
+    var targetTokens = tokenize(rawTitle);
+    var bestMatch = null;
+    var bestScore = 0;
+
+    for (var i = 0; i < entries.length; i++) {
+      var entry = entries[i];
+      var entryTitle = entry.title || (entry.bib && entry.bib.title) || '';
+      var normEntry = normalizeTitle(entryTitle);
+      if (!normEntry) continue;
+
+      if (normEntry === normTarget) return entry;
+
+      if (targetPrefix && targetPrefix.length >= 4) {
+        var entryColonIdx = entryTitle.indexOf(':');
+        var entryPrefix = entryColonIdx > 1
+          ? normalizeTitle(entryTitle.slice(0, entryColonIdx))
+          : '';
+        if (entryPrefix && entryPrefix === targetPrefix) {
+          return entry;
+        }
+      }
+
+      var entryTokens = tokenize(entryTitle);
+      if (!targetTokens.length || !entryTokens.length) continue;
+      var entrySet = new Set(entryTokens);
+      var overlap = 0;
+      for (var j = 0; j < targetTokens.length; j++) {
+        if (entrySet.has(targetTokens[j])) overlap++;
+      }
+      var score = overlap / Math.max(targetTokens.length, entryTokens.length);
+      if (score > bestScore) {
+        bestScore = score;
+        bestMatch = entry;
+      }
+    }
+
+    return bestScore >= 0.7 ? bestMatch : null;
+  }
+
+  function renderStats(data) {
+    if (!data) return;
+
+    var totalCit = data.citedby;
+    var hIndex = data.hindex;
+
+    var totalEl = document.getElementById('total_cit');
+    if (totalEl && typeof totalCit === 'number') {
+      totalEl.textContent = totalCit.toLocaleString();
+    }
+
+    var hIndexEl = document.getElementById('h_index');
+    if (hIndexEl && typeof hIndex === 'number') {
+      hIndexEl.textContent = String(hIndex);
+    }
+
+    var updatedEl = document.getElementById('cit_updated');
+    if (updatedEl && data.updated) {
+      updatedEl.textContent = data.updated.split(' ')[0];
+    }
+
+    var statsBar = document.getElementById('scholar_stats_bar');
+    if (statsBar && typeof totalCit === 'number' && totalCit > 0) {
+      statsBar.style.display = 'inline-flex';
+    }
+
+    var sidebarCit = document.getElementById('sidebar_scholar_cit');
+    if (sidebarCit && typeof totalCit === 'number' && totalCit > 0) {
+      sidebarCit.textContent = '(' + totalCit.toLocaleString() + ' citations)';
+    }
+
+    var citationNodes = document.querySelectorAll('.show_paper_citations');
+    citationNodes.forEach(function (el) {
+      var paperId = el.getAttribute('data-scholar-id') || el.getAttribute('data');
+      var title = el.getAttribute('data-title');
+      var pub = findPublication(data, paperId, title);
+      var count = pub ? Number(pub.num_citations || 0) : 0;
+      if (count > 0) {
+        el.textContent = 'Cited by ' + count.toLocaleString();
+        el.classList.add('pub-cite--visible');
+      }
+    });
+  }
+
+  function fetchCitationStats() {
+    var repo = '{{ site.repository }}';
+    var primary = {% if site.google_scholar_stats_use_cdn %}'https://cdn.jsdelivr.net/gh/' + repo + '@google-scholar-stats/gs_data.json'{% else %}'https://raw.githubusercontent.com/' + repo + '/google-scholar-stats/gs_data.json'{% endif %};
+    var fallback = {% if site.google_scholar_stats_use_cdn %}'https://raw.githubusercontent.com/' + repo + '/google-scholar-stats/gs_data.json'{% else %}'https://cdn.jsdelivr.net/gh/' + repo + '@google-scholar-stats/gs_data.json'{% endif %};
+
+    fetch(primary)
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .catch(function () {
+        return fetch(fallback).then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
         });
-    })
+      })
+      .then(renderStats)
+      .catch(function () {
+        // Silently skip if stats branch has not been generated yet.
+      });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      configureExternalLinks();
+      fetchCitationStats();
+    });
+  } else {
+    configureExternalLinks();
+    fetchCitationStats();
+  }
+})();
 </script>

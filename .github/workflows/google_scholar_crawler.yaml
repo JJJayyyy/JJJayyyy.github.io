@@ -1,29 +1,59 @@
-name: Get Citation Data
+name: Update Citation Stats
 
-on: 
- page_build: 
- schedule:
-  - cron:  '0 8 * * *'
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 8 * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - 'google_scholar_crawler/**'
+      - '.github/workflows/google_scholar_crawler.yaml'
+
+permissions:
+  contents: write
 
 jobs:
-  build:
+  update-citations:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v2
-    - name: Install Reqs
-      run: |
-        sudo apt-get install python3-setuptools
-    - name: Run
-      run: |
-        cd ./google_scholar_crawler
-        pip3 install -r requirements.txt
-        python3 main.py
-        cd ./results
-        git init
-        git config --local user.name "${GITHUB_ACTOR}"
-        export remote_repo="https://${GITHUB_ACTOR}:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git"
-        git add *.json
-        git commit -m "Updated Citation Data"
-        git push "${remote_repo}" HEAD:google-scholar-stats --force
-      env: 
-        GOOGLE_SCHOLAR_ID: ${{ secrets.GOOGLE_SCHOLAR_ID }}
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: 'google_scholar_crawler/requirements.txt'
+
+      - name: Install dependencies
+        run: pip install -r google_scholar_crawler/requirements.txt
+
+      - name: Restore previous stats (if branch exists)
+        run: |
+          mkdir -p google_scholar_crawler/results
+          if git ls-remote --exit-code --heads origin google-scholar-stats >/dev/null 2>&1; then
+            git fetch origin google-scholar-stats --depth=1
+            git checkout origin/google-scholar-stats -- gs_data.json 2>/dev/null || true
+            if [ -f gs_data.json ]; then
+              mv gs_data.json google_scholar_crawler/results/gs_data.json
+            fi
+          fi
+
+      - name: Fetch citation data
+        working-directory: ./google_scholar_crawler
+        env:
+          GOOGLE_SCHOLAR_ID: ${{ secrets.GOOGLE_SCHOLAR_ID || 'Yz673_UAAAAJ' }}
+        run: python main.py
+
+      - name: Publish to google-scholar-stats branch
+        working-directory: ./google_scholar_crawler/results
+        run: |
+          git init
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add *.json
+          git commit -m "Update citation stats"
+          git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/google-scholar-stats --force

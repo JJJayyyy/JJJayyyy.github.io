@@ -7,12 +7,15 @@
 
 # Site Settings
 title                    : "Junyao Zhang"
-description              : ""
+url                      : "https://jjjayyyy.github.io"
+description              : "Junyao Zhang — Bringing the latest TPUs to Google Cloud. Ph.D. from Duke University. Research interests: ML systems, AI compilers, and quantum design automation."
 repository               : "JJJayyyy/JJJayyyy.github.io"
-google_scholar_stats_use_cdn : true
+google_scholar_stats_use_cdn : false
 
-# google analytics
-google_analytics_id      :  # get google_analytics_id from https://analytics.google.com/analytics/
+# Analytics (fill any one or more; leave blank to disable)
+google_analytics_id        : # GA4 Measurement ID (e.g. "G-XXXXXXXXXX") from https://analytics.google.com/
+goatcounter_code           : # GoatCounter subdomain (e.g. "jjjayyyy") from https://www.goatcounter.com/
+cloudflare_analytics_token : # Token from Cloudflare Web Analytics (https://dash.cloudflare.com/)
 
 # SEO Related
 google_site_verification :  # get google_site_verification from https://search.google.com/search-console/about
@@ -22,7 +25,7 @@ baidu_site_verification  :  # get baidu_site_verification from https://ziyuan.ba
 # Site Author
 author:
   name             : "Junyao Zhang"
-  avatar           : "images/android-chrome-512x512.png"
+  avatar           : "images/avatar.jpg"
   bio              : "Bringing the latest TPUs to Google Cloud"
   location         : "Seattle, US"
   employer         : "Google"
@@ -45,7 +48,7 @@ author:
   lastfm           :
   linkedin         : "junyaoz"
   dblp             : # e.g., "https://dblp.org/pid/xx/xxxx.html"
-  orcid            : # e.g., "https://orcid.org/xxxx"
+  orcid            : "https://orcid.org/0009-0008-3913-7879"
   pinterest        :
   soundcloud       :
   stackoverflow    : # http://stackoverflow.com/users/123456/username
@@ -136,7 +139,7 @@ sass:
 
 # Outputting
 permalink: /:categories/:title/
-timezone: Asia/Shanghai # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+timezone: America/Los_Angeles # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 
 # Plugins

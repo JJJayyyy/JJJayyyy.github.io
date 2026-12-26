@@ -1,17 +1,19 @@
-# main links links
+# main navigation links
 main:
-
   - title: "Education"
-    url: "/#-education"
+    url: "/#education"
 
   - title: "Experience"
-    url: "/#-experience"
+    url: "/#experience"
 
-  - title: "Honors and Awards"
-    url: "/#-honors-and-awards"
+  - title: "Honors & Awards"
+    url: "/#honors-and-awards"
 
   - title: "Publications"
-    url: "/#-publications"
+    url: "/#publications"
 
-  - title: "Services"
-    url: "/#-academic-service"
+  - title: "Service"
+    url: "/#academic-service"
+
+  - title: "Visitors"
+    url: "/#visitors"
