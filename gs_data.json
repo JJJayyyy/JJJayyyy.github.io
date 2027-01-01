@@ -1,0 +1,300 @@
+{
+  "source": "google_scholar",
+  "scholar_id": "Yz673_UAAAAJ",
+  "name": "Junyao Zhang",
+  "citedby": 363,
+  "citedby5y": 358,
+  "hindex": 8,
+  "hindex5y": 8,
+  "i10index": 8,
+  "i10index5y": 8,
+  "cites_per_year": {
+    "2021": 3,
+    "2022": 14,
+    "2023": 22,
+    "2024": 34,
+    "2025": 93,
+    "2026": 189
+  },
+  "publications": {
+    "Yz673_UAAAAJ:u5HHmVD_uO8C": {
+      "author_pub_id": "Yz673_UAAAAJ:u5HHmVD_uO8C",
+      "title": "A general trust framework for multi-agent systems",
+      "year": "2021",
+      "num_citations": 108
+    },
+    "Yz673_UAAAAJ:LkGwnXOMwfcC": {
+      "author_pub_id": "Yz673_UAAAAJ:LkGwnXOMwfcC",
+      "title": "A survey: Collaborative hardware and software design in the era of large language models",
+      "year": "2025",
+      "num_citations": 63
+    },
+    "Yz673_UAAAAJ:Se3iqnhoufwC": {
+      "author_pub_id": "Yz673_UAAAAJ:Se3iqnhoufwC",
+      "title": "Ecco: Improving memory bandwidth and capacity for llms via entropy-aware cache compression",
+      "year": "2025",
+      "num_citations": 43
+    },
+    "Yz673_UAAAAJ:8k81kl-MbHgC": {
+      "author_pub_id": "Yz673_UAAAAJ:8k81kl-MbHgC",
+      "title": "AutoEDA: Enabling EDA flow automation through microservice-based LLM agents",
+      "year": "2025",
+      "num_citations": 22
+    },
+    "Yz673_UAAAAJ:u-x6o8ySG0sC": {
+      "author_pub_id": "Yz673_UAAAAJ:u-x6o8ySG0sC",
+      "title": "Trust-aware control for intelligent transportation systems",
+      "year": "2021",
+      "num_citations": 21
+    },
+    "Yz673_UAAAAJ:Tyk-4Ss8FVUC": {
+      "author_pub_id": "Yz673_UAAAAJ:Tyk-4Ss8FVUC",
+      "title": "Disq: Dynamic iteration skipping for variational quantum algorithms",
+      "year": "2023",
+      "num_citations": 20
+    },
+    "Yz673_UAAAAJ:hqOjcs7Dif8C": {
+      "author_pub_id": "Yz673_UAAAAJ:hqOjcs7Dif8C",
+      "title": "QPlacer: Frequency-aware component placement for superconducting quantum computers",
+      "year": "2025",
+      "num_citations": 18
+    },
+    "Yz673_UAAAAJ:3fE2CSJIrl8C": {
+      "author_pub_id": "Yz673_UAAAAJ:3fE2CSJIrl8C",
+      "title": "Focus: A streaming concentration architecture for efficient vision-language models",
+      "year": "2026",
+      "num_citations": 13
+    },
+    "Yz673_UAAAAJ:MXK_kJrjxJIC": {
+      "author_pub_id": "Yz673_UAAAAJ:MXK_kJrjxJIC",
+      "title": "Platinum: Path-Adaptable LUT-Based Accelerator Tailored for Low-Bit Weight Matrix Multiplication",
+      "year": "2026",
+      "num_citations": 8
+    },
+    "Yz673_UAAAAJ:2osOgNQ5qMEC": {
+      "author_pub_id": "Yz673_UAAAAJ:2osOgNQ5qMEC",
+      "title": "A majority logic synthesis framework for single flux quantum circuits",
+      "year": "2021",
+      "num_citations": 8
+    },
+    "Yz673_UAAAAJ:ufrVoPGSRksC": {
+      "author_pub_id": "Yz673_UAAAAJ:ufrVoPGSRksC",
+      "title": "ModSRAM: Algorithm-Hardware Co-Design for Large Number Modular Multiplication in SRAM",
+      "year": "2024",
+      "num_citations": 7
+    },
+    "Yz673_UAAAAJ:roLk4NBRz8UC": {
+      "author_pub_id": "Yz673_UAAAAJ:roLk4NBRz8UC",
+      "title": "Vario: enhance pattern diversity with diffusion model",
+      "year": "2025",
+      "num_citations": 6
+    },
+    "Yz673_UAAAAJ:kNdYIx-mwKoC": {
+      "author_pub_id": "Yz673_UAAAAJ:kNdYIx-mwKoC",
+      "title": "Diffusion-model-enhanced layout pattern generation for sub-3nm dfm",
+      "year": "2025",
+      "num_citations": 5
+    },
+    "Yz673_UAAAAJ:IjCSPb-OGe4C": {
+      "author_pub_id": "Yz673_UAAAAJ:IjCSPb-OGe4C",
+      "title": "C-SAR: SAT attack resistant logic locking for RSFQ circuits",
+      "year": "2020",
+      "num_citations": 5
+    },
+    "Yz673_UAAAAJ:ULOm3_A8WrAC": {
+      "author_pub_id": "Yz673_UAAAAJ:ULOm3_A8WrAC",
+      "title": "Optimus: Elastic Decoding for Efficient Diffusion LLM Serving",
+      "year": "2026",
+      "num_citations": 4
+    },
+    "Yz673_UAAAAJ:UebtZRa9Y70C": {
+      "author_pub_id": "Yz673_UAAAAJ:UebtZRa9Y70C",
+      "title": "qGDP: Quantum Legalization and Detailed Placement for Superconducting Quantum Computers",
+      "year": "2025",
+      "num_citations": 4
+    },
+    "Yz673_UAAAAJ:5nxA0vEk-isC": {
+      "author_pub_id": "Yz673_UAAAAJ:5nxA0vEk-isC",
+      "title": "Autorac: Automated processing-in-memory accelerator design for recommender systems",
+      "year": "2025",
+      "num_citations": 3
+    },
+    "Yz673_UAAAAJ:_kc_bZDykSQC": {
+      "author_pub_id": "Yz673_UAAAAJ:_kc_bZDykSQC",
+      "title": "Gossamer: A utility-driven architecture for constant-budget KV cache compression in reasoning LLMs",
+      "year": "2026",
+      "num_citations": 2
+    },
+    "Yz673_UAAAAJ:_FxGoFyzp5QC": {
+      "author_pub_id": "Yz673_UAAAAJ:_FxGoFyzp5QC",
+      "title": "Improving Routability Prediction via NAS Using a Smooth One-shot Augmented Predictor",
+      "year": "2025",
+      "num_citations": 2
+    },
+    "Yz673_UAAAAJ:KlAtU1dfN6UC": {
+      "author_pub_id": "Yz673_UAAAAJ:KlAtU1dfN6UC",
+      "title": "FlashFPS: Efficient Farthest Point Sampling for Large-Scale Point Clouds via Pruning and Caching",
+      "year": "2026",
+      "num_citations": 1
+    },
+    "Yz673_UAAAAJ:4TOpqqG69KYC": {
+      "author_pub_id": "Yz673_UAAAAJ:4TOpqqG69KYC",
+      "title": "SRE: Accelerating Zero-Knowledge Proofs via Scalar Redundancy Elimination in Multi-Scalar Multiplication",
+      "year": "2026",
+      "num_citations": 0
+    },
+    "Yz673_UAAAAJ:YOwf2qJgpHMC": {
+      "author_pub_id": "Yz673_UAAAAJ:YOwf2qJgpHMC",
+      "title": "MULTI-AXIS MEASUREMENT PROTOCOL TO PROTECT QUANTUM INFORMATION",
+      "year": "2026",
+      "num_citations": 0
+    },
+    "Yz673_UAAAAJ:Zph67rFs4hoC": {
+      "author_pub_id": "Yz673_UAAAAJ:Zph67rFs4hoC",
+      "title": "Toward Practical Quantum Computing Systems with Electronic Design Automation",
+      "year": "2026",
+      "num_citations": 0
+    }
+  },
+  "publications_by_title": {
+    "ageneraltrustframeworkformultiagentsystems": {
+      "author_pub_id": "Yz673_UAAAAJ:u5HHmVD_uO8C",
+      "title": "A general trust framework for multi-agent systems",
+      "year": "2021",
+      "num_citations": 108
+    },
+    "asurveycollaborativehardwareandsoftwaredesignintheeraoflargelanguagemodels": {
+      "author_pub_id": "Yz673_UAAAAJ:LkGwnXOMwfcC",
+      "title": "A survey: Collaborative hardware and software design in the era of large language models",
+      "year": "2025",
+      "num_citations": 63
+    },
+    "eccoimprovingmemorybandwidthandcapacityforllmsviaentropyawarecachecompression": {
+      "author_pub_id": "Yz673_UAAAAJ:Se3iqnhoufwC",
+      "title": "Ecco: Improving memory bandwidth and capacity for llms via entropy-aware cache compression",
+      "year": "2025",
+      "num_citations": 43
+    },
+    "autoedaenablingedaflowautomationthroughmicroservicebasedllmagents": {
+      "author_pub_id": "Yz673_UAAAAJ:8k81kl-MbHgC",
+      "title": "AutoEDA: Enabling EDA flow automation through microservice-based LLM agents",
+      "year": "2025",
+      "num_citations": 22
+    },
+    "trustawarecontrolforintelligenttransportationsystems": {
+      "author_pub_id": "Yz673_UAAAAJ:u-x6o8ySG0sC",
+      "title": "Trust-aware control for intelligent transportation systems",
+      "year": "2021",
+      "num_citations": 21
+    },
+    "disqdynamiciterationskippingforvariationalquantumalgorithms": {
+      "author_pub_id": "Yz673_UAAAAJ:Tyk-4Ss8FVUC",
+      "title": "Disq: Dynamic iteration skipping for variational quantum algorithms",
+      "year": "2023",
+      "num_citations": 20
+    },
+    "qplacerfrequencyawarecomponentplacementforsuperconductingquantumcomputers": {
+      "author_pub_id": "Yz673_UAAAAJ:hqOjcs7Dif8C",
+      "title": "QPlacer: Frequency-aware component placement for superconducting quantum computers",
+      "year": "2025",
+      "num_citations": 18
+    },
+    "focusastreamingconcentrationarchitectureforefficientvisionlanguagemodels": {
+      "author_pub_id": "Yz673_UAAAAJ:3fE2CSJIrl8C",
+      "title": "Focus: A streaming concentration architecture for efficient vision-language models",
+      "year": "2026",
+      "num_citations": 13
+    },
+    "platinumpathadaptablelutbasedacceleratortailoredforlowbitweightmatrixmultiplication": {
+      "author_pub_id": "Yz673_UAAAAJ:MXK_kJrjxJIC",
+      "title": "Platinum: Path-Adaptable LUT-Based Accelerator Tailored for Low-Bit Weight Matrix Multiplication",
+      "year": "2026",
+      "num_citations": 8
+    },
+    "amajoritylogicsynthesisframeworkforsinglefluxquantumcircuits": {
+      "author_pub_id": "Yz673_UAAAAJ:2osOgNQ5qMEC",
+      "title": "A majority logic synthesis framework for single flux quantum circuits",
+      "year": "2021",
+      "num_citations": 8
+    },
+    "modsramalgorithmhardwarecodesignforlargenumbermodularmultiplicationinsram": {
+      "author_pub_id": "Yz673_UAAAAJ:ufrVoPGSRksC",
+      "title": "ModSRAM: Algorithm-Hardware Co-Design for Large Number Modular Multiplication in SRAM",
+      "year": "2024",
+      "num_citations": 7
+    },
+    "varioenhancepatterndiversitywithdiffusionmodel": {
+      "author_pub_id": "Yz673_UAAAAJ:roLk4NBRz8UC",
+      "title": "Vario: enhance pattern diversity with diffusion model",
+      "year": "2025",
+      "num_citations": 6
+    },
+    "diffusionmodelenhancedlayoutpatterngenerationforsub3nmdfm": {
+      "author_pub_id": "Yz673_UAAAAJ:kNdYIx-mwKoC",
+      "title": "Diffusion-model-enhanced layout pattern generation for sub-3nm dfm",
+      "year": "2025",
+      "num_citations": 5
+    },
+    "csarsatattackresistantlogiclockingforrsfqcircuits": {
+      "author_pub_id": "Yz673_UAAAAJ:IjCSPb-OGe4C",
+      "title": "C-SAR: SAT attack resistant logic locking for RSFQ circuits",
+      "year": "2020",
+      "num_citations": 5
+    },
+    "optimuselasticdecodingforefficientdiffusionllmserving": {
+      "author_pub_id": "Yz673_UAAAAJ:ULOm3_A8WrAC",
+      "title": "Optimus: Elastic Decoding for Efficient Diffusion LLM Serving",
+      "year": "2026",
+      "num_citations": 4
+    },
+    "qgdpquantumlegalizationanddetailedplacementforsuperconductingquantumcomputers": {
+      "author_pub_id": "Yz673_UAAAAJ:UebtZRa9Y70C",
+      "title": "qGDP: Quantum Legalization and Detailed Placement for Superconducting Quantum Computers",
+      "year": "2025",
+      "num_citations": 4
+    },
+    "autoracautomatedprocessinginmemoryacceleratordesignforrecommendersystems": {
+      "author_pub_id": "Yz673_UAAAAJ:5nxA0vEk-isC",
+      "title": "Autorac: Automated processing-in-memory accelerator design for recommender systems",
+      "year": "2025",
+      "num_citations": 3
+    },
+    "gossamerautilitydrivenarchitectureforconstantbudgetkvcachecompressioninreasoningllms": {
+      "author_pub_id": "Yz673_UAAAAJ:_kc_bZDykSQC",
+      "title": "Gossamer: A utility-driven architecture for constant-budget KV cache compression in reasoning LLMs",
+      "year": "2026",
+      "num_citations": 2
+    },
+    "improvingroutabilitypredictionvianasusingasmoothoneshotaugmentedpredictor": {
+      "author_pub_id": "Yz673_UAAAAJ:_FxGoFyzp5QC",
+      "title": "Improving Routability Prediction via NAS Using a Smooth One-shot Augmented Predictor",
+      "year": "2025",
+      "num_citations": 2
+    },
+    "flashfpsefficientfarthestpointsamplingforlargescalepointcloudsviapruningandcaching": {
+      "author_pub_id": "Yz673_UAAAAJ:KlAtU1dfN6UC",
+      "title": "FlashFPS: Efficient Farthest Point Sampling for Large-Scale Point Clouds via Pruning and Caching",
+      "year": "2026",
+      "num_citations": 1
+    },
+    "sreacceleratingzeroknowledgeproofsviascalarredundancyeliminationinmultiscalarmultiplication": {
+      "author_pub_id": "Yz673_UAAAAJ:4TOpqqG69KYC",
+      "title": "SRE: Accelerating Zero-Knowledge Proofs via Scalar Redundancy Elimination in Multi-Scalar Multiplication",
+      "year": "2026",
+      "num_citations": 0
+    },
+    "multiaxismeasurementprotocoltoprotectquantuminformation": {
+      "author_pub_id": "Yz673_UAAAAJ:YOwf2qJgpHMC",
+      "title": "MULTI-AXIS MEASUREMENT PROTOCOL TO PROTECT QUANTUM INFORMATION",
+      "year": "2026",
+      "num_citations": 0
+    },
+    "towardpracticalquantumcomputingsystemswithelectronicdesignautomation": {
+      "author_pub_id": "Yz673_UAAAAJ:Zph67rFs4hoC",
+      "title": "Toward Practical Quantum Computing Systems with Electronic Design Automation",
+      "year": "2026",
+      "num_citations": 0
+    }
+  },
+  "updated": "2027-01-01 16:30 UTC"
+}
